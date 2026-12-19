@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Medidor UI</string>
+    <string name="notif_title">Medidor UI activo</string>
+    <string name="notif_text">Usa la burbuja flotante para medir. Toca aquí para abrir la app.</string>
+    <string name="notif_stop">Detener</string>
+    <string name="accessibility_description">Permite que Medidor UI lea el tamaño y la posición de los elementos de la pantalla (botones, íconos, textos) para mostrarte sus medidas. No tiene permiso de Internet: nada sale de tu teléfono.</string>
+</resources>

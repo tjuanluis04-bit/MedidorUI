@@ -1,0 +1,43 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Preparar Android SDK 35
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;34.0.0" > /dev/null || true
+
+      - name: Firma fija (permite actualizar sin desinstalar)
+        run: echo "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" | base64 -d > app/debug.keystore
+
+      - name: Compilar APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MedidorUI-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
