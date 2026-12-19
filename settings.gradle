@@ -1,6 +1,9 @@
 pluginManagement {
     repositories {
         google()
+        // Copia de Maven Central en servidores de Google. Maven Central limita a los
+        // servidores compartidos de GitHub, asi que esta copia va primero y Central queda de respaldo.
+        maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -9,6 +12,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
 }
